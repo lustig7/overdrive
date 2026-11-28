@@ -132,6 +132,8 @@ public class OverdriveBlockEntity extends BlockEntity implements MenuProvider {
     private int passiveBlocks;
     private int coolingTimer;
     private HeatStatus status = HeatStatus.OFF;
+    /** Heat network of another mod (PneumaticCraft), null if none is installed. */
+    @Nullable private final com.lustig7.overdrive.compat.HeatBridge heatBridge = com.lustig7.overdrive.compat.HeatBridge.create();
     private int targetStatus = TARGET_NONE;
     private CoolingSource coolingSource = CoolingSource.NONE;
     private double coolingCapacity;
@@ -256,6 +258,7 @@ public class OverdriveBlockEntity extends BlockEntity implements MenuProvider {
         heat = OverdriveMath.stepHeat(heat,
                 OverdriveMath.equilibriumHeat(m, cooling, heatFactor),
                 Config.get(Config.HEAT_RISE_RATE), Config.get(Config.HEAT_DECAY_RATE));
+        if (heatBridge != null) heat = heatBridge.exchange(level, pos, facing, heat);
 
         lastCost = OverdriveMath.upgradedCost(m, baseCost, efficiency);
         energy.consume(lastCost);
@@ -563,6 +566,17 @@ public class OverdriveBlockEntity extends BlockEntity implements MenuProvider {
 
     public ItemStackHandler getChipHandler() {
         return chipHandler;
+    }
+
+    @Nullable
+    public com.lustig7.overdrive.compat.HeatBridge getHeatBridge() {
+        return heatBridge;
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (heatBridge != null && level instanceof ServerLevel sl) heatBridge.dispose(sl, worldPosition);
     }
 
     public FluidTank getTank() {

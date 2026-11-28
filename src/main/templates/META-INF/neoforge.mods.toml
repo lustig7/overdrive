@@ -66,3 +66,10 @@ config="${mod_id}.mixins.json"
     versionRange="*"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="pneumaticcraft"
+    type="optional"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

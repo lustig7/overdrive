@@ -53,6 +53,16 @@ from any mod. The speed costs exponential energy, heat, and wear on the Overcloc
   - Mekanism installed: circuits and alloys (`#c:circuits/*`, `#c:alloys/*`).
   - Otherwise, AE2 installed: processors, certus and fluix.
   - Neither installed: vanilla ingredients.
+- **PneumaticCraft: Repressurized:** the Overdrive joins PneumaticCraft's heat network. On every side
+  except the back it exposes a heat exchanger, so Heat Sinks (rotated towards the Overdrive), Heat Pipes,
+  Vortex Tubes and the rest connect on their own and draw heat out of it.
+  - Heat 0–100 % maps to ambient … ambient + 400 K (`integration.pneumaticcraft.temperatureRange`). Whatever
+    the network adds or removes between two ticks is converted back into heat %.
+  - It stacks with water, cryo and passive cooling. A hot neighbour can also heat the Overdrive.
+  - Only heat-exchanging block entities connect; air, lava and ice next to it change nothing.
+  - How hard the network cools is tuned with `integration.pneumaticcraft.thermalCapacity` (default 20,
+    lower = stronger) and `.thermalResistance`. `integration.pneumaticcraft.enabled` turns it off.
+  - Optional, compiled against the API only (`compileOnly`).
 - **Jade:** the tooltip shows the multiplier, heat, FE/t, cooling and the redstone state. Jade's own
   bars show energy and the tank.
 - **JEI:** info pages for the block, chips, upgrades, Thermal Paste and Cryo Coolant.

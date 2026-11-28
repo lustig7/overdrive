@@ -30,6 +30,11 @@ repositories {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
+    maven {
+        name = 'ModMaven (PneumaticCraft)'
+        url = 'https://modmaven.dev'
+        content { includeGroup 'me.desht.pneumaticcraft' }
+    }
 }
 
 base {
@@ -92,6 +97,7 @@ dependencies {
     // Optional integrations: compiled against, never shipped or required at runtime.
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${jei_version}"
     compileOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly "me.desht.pneumaticcraft:pneumaticcraft-repressurized:${pneumaticcraft_version}:api"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

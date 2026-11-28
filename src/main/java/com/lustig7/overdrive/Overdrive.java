@@ -46,6 +46,9 @@ public class Overdrive {
                 (be, side) -> be.getChipHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModRegistry.OVERDRIVE_BE.get(),
                 (be, side) -> be.getTank());
+        if (net.neoforged.fml.ModList.get().isLoaded(com.lustig7.overdrive.compat.pneumaticcraft.PneumaticHeat.MODID)) {
+            com.lustig7.overdrive.compat.pneumaticcraft.PneumaticHeat.registerCapabilities(event);
+        }
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {

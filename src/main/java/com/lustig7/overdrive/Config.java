@@ -80,6 +80,23 @@ public final class Config {
             .comment("Whether meltdown explosions destroy surrounding blocks.")
             .define("heat.explosionBreaksBlocks", true);
 
+    // ---- PneumaticCraft: Repressurized
+    public static final ModConfigSpec.BooleanValue PNC_ENABLED = BUILDER
+            .comment("If PneumaticCraft: Repressurized is installed, the Overdrive joins its heat network:",
+                     "Heat Sinks, Heat Pipes and the like next to it draw heat out of the Overdrive.")
+            .define("integration.pneumaticcraft.enabled", true);
+    public static final ModConfigSpec.DoubleValue PNC_TEMPERATURE_RANGE = BUILDER
+            .comment("Kelvin above ambient that equal 100 % heat. Higher = the same heat % corresponds to hotter, so PneumaticCraft cools it faster.")
+            .defineInRange("integration.pneumaticcraft.temperatureRange", 400.0, 1.0, 2000.0);
+    public static final ModConfigSpec.DoubleValue PNC_THERMAL_CAPACITY = BUILDER
+            .comment("Thermal capacity of the Overdrive in PneumaticCraft's heat model (a Heat Sink has 5).",
+                     "Lower = neighbours cool the Overdrive faster.")
+            .defineInRange("integration.pneumaticcraft.thermalCapacity", 20.0, 0.1, 10_000.0);
+    public static final ModConfigSpec.DoubleValue PNC_THERMAL_RESISTANCE = BUILDER
+            .comment("Thermal resistance of the Overdrive in PneumaticCraft's heat model.",
+                     "Lower = heat flows out of the Overdrive faster.")
+            .defineInRange("integration.pneumaticcraft.thermalResistance", 1.0, 0.01, 10_000.0);
+
     // ---- wear
     public static final ModConfigSpec.DoubleValue CHIP_WEAR_MULTIPLIER = BUILDER
             .comment("Scales chip durability loss. 0 disables wear.")
